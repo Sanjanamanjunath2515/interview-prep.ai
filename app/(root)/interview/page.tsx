@@ -1,20 +1,28 @@
-import Agent from "@/components/Agent";
+import InterviewGenerator from "@/components/InterviewGenerator";
 import { getCurrentUser } from "@/lib/actions/auth.action";
+import { APP_NAME } from "@/lib/brand";
 
 const Page = async () => {
   const user = await getCurrentUser();
+  const userId = user?.id || "demo-user";
+  const userName = user?.name || "Guest";
 
   return (
-    <>
-      <h3>Interview generation</h3>
+    <section className="flex flex-col gap-8">
+      <div className="text-center sm:text-left space-y-2">
+        <p className="text-sm font-medium text-primary-200 uppercase tracking-wider">
+          {APP_NAME}
+        </p>
+        <h2>Generate a custom interview</h2>
+        <p className="text-light-400 max-w-xl">
+          Hi {userName}! Configure your target role and tech stack. Questions are
+          generated with Gemini when an API key is set in{" "}
+          <code className="text-primary-200">.env.local</code>.
+        </p>
+      </div>
 
-      <Agent
-        userName={user?.name!}
-        userId={user?.id}
-        profileImage={user?.profileURL}
-        type="generate"
-      />
-    </>
+      <InterviewGenerator userId={userId} />
+    </section>
   );
 };
 

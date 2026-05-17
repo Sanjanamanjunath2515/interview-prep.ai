@@ -9,13 +9,16 @@ import {
   getInterviewsByUserId,
   getLatestInterviews,
 } from "@/lib/actions/general.action";
+import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
 async function Home() {
   const user = await getCurrentUser();
 
+  const userId = user?.id || "demo-user";
+
   const [userInterviews, allInterview] = await Promise.all([
-    getInterviewsByUserId(user?.id!),
-    getLatestInterviews({ userId: user?.id! }),
+    getInterviewsByUserId(userId),
+    getLatestInterviews({ userId: userId }),
   ]);
 
   const hasPastInterviews = userInterviews?.length! > 0;
@@ -23,24 +26,34 @@ async function Home() {
 
   return (
     <>
-      <section className="card-cta">
-        <div className="flex flex-col gap-6 max-w-lg">
-          <h2>Get Interview-Ready with AI-Powered Practice & Feedback</h2>
-          <p className="text-lg">
-            Practice real interview questions & get instant feedback
+      <section className="card-cta relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-200/10 via-transparent to-transparent pointer-events-none" />
+        <div className="flex flex-col gap-6 max-w-lg relative z-10">
+          <p className="text-sm font-semibold text-primary-200 uppercase tracking-widest">
+            {APP_NAME}
           </p>
-
-          <Button asChild className="btn-primary max-sm:w-full">
-            <Link href="/interview">Start an Interview</Link>
-          </Button>
+          <h2 className="text-4xl sm:text-5xl leading-tight">{APP_TAGLINE}</h2>
+          <p className="text-lg text-light-400">
+            Generate role-specific questions, practice in a realistic text
+            interview, and review AI-powered feedback on your answers.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild className="btn-primary">
+              <Link href="/interview">Create Interview</Link>
+            </Button>
+            {!user && (
+              <Button asChild className="btn-secondary">
+                <Link href="/sign-up">Sign up free</Link>
+              </Button>
+            )}
+          </div>
         </div>
-
         <Image
           src="/robot.png"
-          alt="robo-dude"
+          alt="AI assistant"
           width={400}
           height={400}
-          className="max-sm:hidden"
+          className="max-sm:hidden relative z-10 drop-shadow-2xl"
         />
       </section>
 
@@ -52,7 +65,7 @@ async function Home() {
             userInterviews?.map((interview) => (
               <InterviewCard
                 key={interview.id}
-                userId={user?.id}
+                userId={userId}
                 interviewId={interview.id}
                 role={interview.role}
                 type={interview.type}
@@ -74,7 +87,7 @@ async function Home() {
             allInterview?.map((interview) => (
               <InterviewCard
                 key={interview.id}
-                userId={user?.id}
+                userId={userId}
                 interviewId={interview.id}
                 role={interview.role}
                 type={interview.type}

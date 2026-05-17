@@ -48,10 +48,11 @@ const InterviewDetails = async ({ params }: RouteParams) => {
       </div>
 
       <Agent
-        userName={user?.name!}
-        userId={user?.id}
+        userName={user?.name || "Guest"}
+        userId={user?.id || "demo-user"}
         interviewId={id}
         type="interview"
+        role={interview.role}
         questions={interview.questions}
         feedbackId={feedback?.id}
       />

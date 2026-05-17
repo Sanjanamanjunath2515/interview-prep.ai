@@ -19,8 +19,10 @@ const Feedback = async ({ params }: RouteParams) => {
 
   const feedback = await getFeedbackByInterviewId({
     interviewId: id,
-    userId: user?.id!,
+    userId: user?.id || "demo-user",
   });
+
+  if (!feedback) redirect(`/interview/${id}`);
 
   return (
     <section className="section-feedback">

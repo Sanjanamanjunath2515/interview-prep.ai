@@ -22,7 +22,7 @@
   --color-dark-200: #27282f;
   --color-dark-300: #242633;
 
-  --font-mona-sans: "Mona Sans", sans-serif;
+  --font-sona-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --bg-pattern: url("/pattern.png");
 }
@@ -262,7 +262,7 @@
   }
 
   .root-layout {
-    @apply flex mx-auto max-w-7xl flex-col gap-12 my-12 px-16 max-sm:px-4 max-sm:my-8;
+    @apply flex mx-auto max-w-7xl flex-col gap-8 sm:gap-12 my-8 sm:my-12 px-4 sm:px-8 lg:px-16 min-h-[calc(100vh-4rem)];
   }
 
   .card-cta {
@@ -286,7 +286,7 @@
   }
 
   .card-interview {
-    @apply dark-gradient rounded-2xl min-h-full flex flex-col p-6 relative overflow-hidden gap-10 justify-between;
+    @apply dark-gradient rounded-2xl min-h-full flex flex-col p-6 relative overflow-hidden gap-10 justify-between transition-transform duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-primary-200/10;
 
     .badge-text {
       @apply text-sm font-semibold capitalize;

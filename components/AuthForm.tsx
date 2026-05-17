@@ -4,7 +4,7 @@ import { z } from "zod";
 import Link from "next/link";
 import Image from "next/image";
 import { toast } from "sonner";
-import { auth } from "@/firebase/client";
+import { auth } from "@/lib/auth-client";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,12 +12,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-} from "firebase/auth";
+} from "@/lib/mock/auth";
 
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 
 import { signIn, signUp } from "@/lib/actions/auth.action";
+import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 import FormField from "./FormField";
 
 const authFormSchema = (type: FormType) => {
@@ -101,11 +102,11 @@ const AuthForm = ({ type }: { type: FormType }) => {
     <div className="card-border lg:min-w-[566px]">
       <div className="flex flex-col gap-6 card py-14 px-10">
         <div className="flex flex-row gap-2 justify-center">
-          <Image src="/logo.svg" alt="logo" height={32} width={38} />
-          <h2 className="text-primary-100">PrepWise</h2>
+          <Image src="/logo.svg" alt={`${APP_NAME} logo`} height={40} width={40} />
+          <h2 className="text-primary-100">{APP_NAME}</h2>
         </div>
 
-        <h3>Practice job interviews with AI</h3>
+        <h3>{APP_TAGLINE}</h3>
 
         <Form {...form}>
           <form
